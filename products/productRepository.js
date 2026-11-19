@@ -11,12 +11,15 @@ export async function loadCategories() {
 }
 
 export async function loadProducts() {
-  const productsRaw = await loadData("Produkte");
-  const offersRaw = await loadData("Angebote");
-  const positionsRaw = await loadData("Positionen");
+  const [productsRaw, offersRaw, positionsRaw] = await Promise.all([
+    loadData("Produkte"),
+    loadData("Angebote"),
+    loadData("Positionen")
+  ]);
 
   const productsEmpty = productsRaw.map(d => new Product(d));
   const offers = offersRaw.map(d => new Offer(d));
+
   const positions = positionsRaw
     .filter(d => d.ProduktID != null && d.ProduktID !== "" && d.Gewicht != null && d.Gewicht !== "")
     .map(d => new Position(d));

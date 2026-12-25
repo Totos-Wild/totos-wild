@@ -2,6 +2,7 @@ import { cartState } from './cartLogic.js';
 import { parseNumber, formatNumber, truncate } from '../base/utils/parse.js';
 import { sendOrder } from '../order/orderApi.js';
 import { loadProducts } from '../products/productRepository.js';
+import { showToast } from '../base/utils/toast.js';
 
 function updateSubmitButtonState() {
   const submitBtn = document.getElementById("submit-order-btn");
@@ -145,15 +146,17 @@ async function sendOrderClick(productMap) {
 
     await sendOrder(name, date, selectedOffers, selectedPositions, requests);
     
-    alert('Bestellung erfolgreich gesendet!');
+    showToast('Bestellung erfolgreich gesendet!', 'success');
     cartState.clear();
     document.getElementById("customer-name").value = "";
     document.getElementById("pickup-date").value = "";
     renderCartItems(productMap);
-    
-    window.location.href = "../index.html";
+
+    window.setTimeout(() => {
+      window.location.href = "../index.html";
+    }, 1500);
   } catch (error) {
-    alert('Fehler beim Senden der Bestellung: ' + error.message);
+    showToast('Fehler beim Senden der Bestellung: ' + error.message, 'error');
   } finally {
     setFormDisabled(form, false);
     loader.classList.add("hidden");

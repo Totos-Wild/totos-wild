@@ -29,16 +29,18 @@
     <div id="loader" class="loader"></div>
     <div id="cart-content" class="cart-content">
       <h2>Bestellung aufgeben</h2>
-      <form id="cart-form">
+      <form id="cart-form" novalidate>
         <label>Abholungsdatum:</label>
         <input type="date" id="pickup-date" required>
+        <p id="pickup-date-error" class="field-error" hidden>Bitte ein Abholungsdatum auswählen.</p>
 
         <label>Name:</label>
         <input type="text" id="customer-name" placeholder="Dein Name" required>
+        <p id="customer-name-error" class="field-error" hidden>Bitte einen Namen eingeben.</p>
 
         <label>E-Mail:</label>
         <input type="email" id="customer-email" placeholder="Deine E-Mail-Adresse" required>
-        <p id="customer-email-error" class="email-error" hidden>Bitte eine gültige E-Mail-Adresse eingeben.</p>
+        <p id="customer-email-error" class="field-error" hidden>Bitte eine gültige E-Mail-Adresse eingeben.</p>
 
         <label>Warenkorb:</label>
         <div id="cart-items" class="cart-items"></div>

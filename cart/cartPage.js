@@ -10,12 +10,57 @@ function isValidEmail(email) {
   return EMAIL_PATTERN.test(email);
 }
 
-function updateEmailError() {
-  const emailInput = document.getElementById("customer-email");
-  const errorElement = document.getElementById("customer-email-error");
-  const isValid = emailInput.value === "" || isValidEmail(emailInput.value);
+function isValidName(name) {
+  return name.trim() !== "";
+}
+
+function isValidDate(date) {
+  return date !== "" && !Number.isNaN(Date.parse(date));
+}
+
+const FIELD_VALIDATORS = {
+  "customer-name": isValidName,
+  "pickup-date": isValidDate,
+  "customer-email": isValidEmail,
+};
+
+const inputTimers = new Map();
+const INPUT_DELAY_MS = 300;
+
+function setFieldState(input, isValid) {
+  const errorElement = document.getElementById(input.id + "-error");
   errorElement.hidden = isValid;
-  emailInput.classList.toggle("invalid", !isValid);
+  input.classList.toggle("invalid", !isValid);
+}
+
+function handleFormInput(event) {
+  const input = event.target;
+  const validator = FIELD_VALIDATORS[input.id];
+  if (!validator) {
+    return;
+  }
+  clearTimeout(inputTimers.get(input.id));
+  const timer = setTimeout(() => {
+    const isValid = input.value === "" || validator(input.value);
+    setFieldState(input, isValid);
+  }, INPUT_DELAY_MS);
+  inputTimers.set(input.id, timer);
+}
+
+function validateOrderForm() {
+  for (const timer of inputTimers.values()) {
+    clearTimeout(timer);
+  }
+  inputTimers.clear();
+
+  let isValid = true;
+  for (const [inputId, validator] of Object.entries(FIELD_VALIDATORS)) {
+    const input = document.getElementById(inputId);
+    const fieldValid = validator(input.value);
+    setFieldState(input, fieldValid);
+    isValid = isValid && fieldValid;
+  }
+  return isValid;
 }
 
 function updateSubmitButtonState() {
@@ -157,9 +202,8 @@ async function sendOrderClick(productMap) {
     const selectedPositions = cartState.createPositionData();
     const requests = cartState.createRequestData();
 
-    if (!isValidEmail(email)) {
-      updateEmailError();
-      showToast('Bitte eine gültige E-Mail-Adresse eingeben.', 'error');
+    if (!validateOrderForm()) {
+      showToast('Bitte alle Pflichtfelder korrekt ausfüllen.', 'error');
       return;
     }
 
@@ -195,7 +239,7 @@ export async function initializeCartPage() {
     updateSubmitButtonState();
     renderCartItems(productMap);
 
-    document.getElementById("customer-email").addEventListener("input", updateEmailError);
+    document.getElementById("cart-form").addEventListener("input", handleFormInput);
 
     document.getElementById("cart-form").addEventListener("submit", (e) => {
       e.preventDefault();

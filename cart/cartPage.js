@@ -121,14 +121,11 @@ function renderCartItems(productMap) {
     }
   }
 
-  let requestSeparatorAdded = false;
+  if (container.children.length > 0 && cartState.selectedRequests.size > 0) {
+    container.appendChild(createRequestSeparator());
+  }
 
   for (const [product, requestText] of cartState.selectedRequests.entries()) {
-    if (!requestSeparatorAdded) {
-      container.appendChild(createRequestSeparator());
-      requestSeparatorAdded = true;
-    }
-
     container.appendChild(
       createRequestEntry(
         product.name,

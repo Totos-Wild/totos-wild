@@ -146,9 +146,10 @@ function createRequestSeparator() {
 }
 
 async function sendOrderClick(productMap) {
+  const form = document.getElementById("cart-form");
+  const loader = document.getElementById("loader");
+
   try {
-    const form = document.getElementById("cart-form");
-    const loader = document.getElementById("loader");
     const name = document.getElementById("customer-name").value;
     const email = document.getElementById("customer-email").value;
     const date = document.getElementById("pickup-date").value;

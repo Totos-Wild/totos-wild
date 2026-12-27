@@ -198,6 +198,7 @@ async function sendOrderClick(productMap) {
     const name = document.getElementById("customer-name").value;
     const email = document.getElementById("customer-email").value;
     const date = document.getElementById("pickup-date").value;
+    const note = document.getElementById("order-note").value;
     const selectedOffers = cartState.createOfferData(productMap);
     const selectedPositions = cartState.createPositionData();
     const requests = cartState.createRequestData();
@@ -210,7 +211,7 @@ async function sendOrderClick(productMap) {
     setFormDisabled(form, true);
     loader.classList.remove("hidden");
 
-    await sendOrder(name, email, date, selectedOffers, selectedPositions, requests);
+    await sendOrder(name, email, date, note, selectedOffers, selectedPositions, requests);
 
     loader.classList.add("hidden");
     setFormDisabled(form, false);
@@ -220,6 +221,7 @@ async function sendOrderClick(productMap) {
     document.getElementById("customer-name").value = "";
     document.getElementById("customer-email").value = "";
     document.getElementById("pickup-date").value = "";
+    document.getElementById("order-note").value = "";
     renderCartItems(productMap);
 
     window.location.href = "../index.html";

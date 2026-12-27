@@ -7,6 +7,7 @@ export function saveCartState(cartState) {
     selectedRequests: Array.from(cartState.selectedRequests.entries()).map(([product, request]) => [JSON.stringify(product), request])
   };
   sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  window.dispatchEvent(new Event("cart-changed"));
 }
 
 export function loadCartState() {

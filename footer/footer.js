@@ -6,6 +6,36 @@ const getBasePath = () => {
   return isInSubfolder ? '../' : '';
 };
 
+const CART_STORAGE_KEY = 'cartState';
+
+function getCartCount() {
+  try {
+    const stored = sessionStorage.getItem(CART_STORAGE_KEY);
+    if (!stored) {
+      return 0;
+    }
+    const state = JSON.parse(stored);
+    const offerCount = (state.selectedOffers || []).reduce((sum, entry) => sum + entry[1], 0);
+    const positionCount = (state.selectedPositions || []).reduce((sum, entry) => sum + entry[1].length, 0);
+    const requestCount = (state.selectedRequests || []).length;
+    return offerCount + positionCount + requestCount;
+  } catch (error) {
+    return 0;
+  }
+}
+
+function updateCartBadge() {
+  const cartBtn = document.getElementById("cart-btn");
+  if (!cartBtn) {
+    return;
+  }
+  const count = getCartCount();
+  const label = count > 0 ? `Warenkorb (${count})` : "Warenkorb";
+  cartBtn.querySelector(".footer-text").textContent = label;
+}
+
+window.addEventListener("cart-changed", updateCartBadge);
+
 const footerHTML = (showLegend = false) => {
   const basePath = getBasePath();
   
@@ -39,4 +69,5 @@ const footerHTML = (showLegend = false) => {
 
 function insertFooter(showLegend = false) {
   document.body.insertAdjacentHTML('beforeend', footerHTML(showLegend));
+  updateCartBadge();
 }

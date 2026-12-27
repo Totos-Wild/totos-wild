@@ -211,17 +211,18 @@ async function sendOrderClick(productMap) {
     loader.classList.remove("hidden");
 
     await sendOrder(name, email, date, selectedOffers, selectedPositions, requests);
-    
-    showToast('Bestellung erfolgreich gesendet!', 'success');
+
+    loader.classList.add("hidden");
+    setFormDisabled(form, false);
+
+    showToast('Bestellung erfolgreich gesendet!', 'success', true);
     cartState.clear();
     document.getElementById("customer-name").value = "";
     document.getElementById("customer-email").value = "";
     document.getElementById("pickup-date").value = "";
     renderCartItems(productMap);
 
-    window.setTimeout(() => {
-      window.location.href = "../index.html";
-    }, 1500);
+    window.location.href = "../index.html";
   } catch (error) {
     showToast('Fehler beim Senden der Bestellung: ' + error.message, 'error');
   } finally {

@@ -1,6 +1,6 @@
 import { SERVER_URL } from '../base/config.js';
 
-export async function sendOrder(name, date, selectedOffers, selectedPositions, requests) {
+export async function sendOrder(name, email, date, selectedOffers, selectedPositions, requests) {
   const orderPfad = "create-order.php";
   
   const response = await fetch(`${SERVER_URL}${orderPfad}`, {
@@ -10,6 +10,7 @@ export async function sendOrder(name, date, selectedOffers, selectedPositions, r
     },
     body: JSON.stringify({
       name,
+      email,
       date,
       selectedOffers,
       selectedPositions,

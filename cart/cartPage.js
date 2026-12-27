@@ -4,6 +4,20 @@ import { sendOrder } from '../order/orderApi.js';
 import { loadProducts } from '../products/productRepository.js';
 import { showToast } from '../base/utils/toast.js';
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function isValidEmail(email) {
+  return EMAIL_PATTERN.test(email);
+}
+
+function updateEmailError() {
+  const emailInput = document.getElementById("customer-email");
+  const errorElement = document.getElementById("customer-email-error");
+  const isValid = emailInput.value === "" || isValidEmail(emailInput.value);
+  errorElement.hidden = isValid;
+  emailInput.classList.toggle("invalid", !isValid);
+}
+
 function updateSubmitButtonState() {
   const submitBtn = document.getElementById("submit-order-btn");
   submitBtn.disabled = cartState.isSelectionEmpty();
@@ -136,19 +150,27 @@ async function sendOrderClick(productMap) {
     const form = document.getElementById("cart-form");
     const loader = document.getElementById("loader");
     const name = document.getElementById("customer-name").value;
+    const email = document.getElementById("customer-email").value;
     const date = document.getElementById("pickup-date").value;
     const selectedOffers = cartState.createOfferData(productMap);
     const selectedPositions = cartState.createPositionData();
     const requests = cartState.createRequestData();
 
+    if (!isValidEmail(email)) {
+      updateEmailError();
+      showToast('Bitte eine gültige E-Mail-Adresse eingeben.', 'error');
+      return;
+    }
+
     setFormDisabled(form, true);
     loader.classList.remove("hidden");
 
-    await sendOrder(name, date, selectedOffers, selectedPositions, requests);
+    await sendOrder(name, email, date, selectedOffers, selectedPositions, requests);
     
     showToast('Bestellung erfolgreich gesendet!', 'success');
     cartState.clear();
     document.getElementById("customer-name").value = "";
+    document.getElementById("customer-email").value = "";
     document.getElementById("pickup-date").value = "";
     renderCartItems(productMap);
 
@@ -171,6 +193,8 @@ export async function initializeCartPage() {
     const productMap = await loadProducts();
     updateSubmitButtonState();
     renderCartItems(productMap);
+
+    document.getElementById("customer-email").addEventListener("input", updateEmailError);
 
     document.getElementById("cart-form").addEventListener("submit", (e) => {
       e.preventDefault();

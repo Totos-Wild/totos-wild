@@ -29,6 +29,7 @@
 }
 
 .cart-content input[type="text"],
+.cart-content input[type="email"],
 .cart-content input[type="date"],
 .cart-content textarea {
   padding: 8px 10px;
@@ -38,6 +39,16 @@
   width: 100%;
   box-sizing: border-box;
   font-family: inherit;
+}
+
+.cart-content input.invalid {
+  border-color: #b00020;
+}
+
+.email-error {
+  margin: 0;
+  color: #b00020;
+  font-size: 13px;
 }
 
 .cart-content textarea {

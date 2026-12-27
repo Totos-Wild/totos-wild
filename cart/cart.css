@@ -101,6 +101,12 @@
   font-weight: bold;
 }
 
+.cart-content .button-default {
+  align-self: center;
+  width: 90%;
+  box-sizing: border-box;
+}
+
 .cart-separator {
   margin: 10px 0 6px;
   padding-top: 6px;
